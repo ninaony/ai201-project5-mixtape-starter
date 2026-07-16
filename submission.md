@@ -84,4 +84,8 @@ The only file I looked at after the end point was search() because that was the 
 
 I did not end up fixing it because again, it was working correclty, but what AI suggested was that the conditional code path was based on the number of tags a song had. Since the left joins each tag with a row of the same song that its attached to, a song gets a number of rows relative to teh number of tags. Claude suspected that some deduplicate cleanup wa shappening in the backend.
 
-##
+### Issue #4 — I got notified when a friend added my song to a playlist but not when they rated it
+
+I wasn't able to reproduce this issue because my local environment stopped working, and so I kept getting not found errors even though I was using ids I found in the table, so I just traced htis manually and confirmed with AI.
+
+The bug is that there is no listening event created in the rate function while there i sone created for the add song function.
